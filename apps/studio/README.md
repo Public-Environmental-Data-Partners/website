@@ -14,7 +14,7 @@ Copy [`apps/studio/.env.example`](.env.example) to **`.env`** in this directory.
 
 Types live under [`schemaTypes/`](schemaTypes/) and are registered in [`schemaTypes/index.ts`](schemaTypes/index.ts).
 
-After schema changes, run **`pnpm run deploy`** from this directory to update the [hosted Studio](https://pedp-website.sanity.studio/)
+Which dataset you are editing, and which Studio URL to deploy, is in [Studio environments](../../docs/ops/studio-environments.md). `pnpm run deploy` updates only the [production Studio](https://pedp-website.sanity.studio/).
 
 ## For editors
 
@@ -24,16 +24,18 @@ Start here: **[`docs/content-managers.md`](../../docs/content-managers.md)** —
 
 From **`apps/studio`**:
 
-| Command             | Description                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------------- |
-| `pnpm dev`          | local Studio dev server ([http://localhost:3333](http://localhost:3333))                          |
-| `pnpm build`        | production Studio build                                                                           |
-| `pnpm start`        | serve built Studio                                                                                |
-| `pnpm run deploy`   | Deploy hosted Studio ([https://pedp-website.sanity.studio/](https://pedp-website.sanity.studio/)) |
-| `pnpm lint`         | ESLint                                                                                            |
-| `pnpm lint:fix`     | ESLint with `--fix`                                                                               |
-| `pnpm format`       | Prettier write                                                                                    |
-| `pnpm format:check` | Prettier check (CI-friendly)                                                                      |
+| Command                       | Description                                                                                                                             |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm dev`                    | local Studio dev server ([http://localhost:3333](http://localhost:3333))                                                                |
+| `pnpm build`                  | production Studio build                                                                                                                 |
+| `pnpm start`                  | serve built Studio                                                                                                                      |
+| `pnpm run deploy`             | Deploy the production Studio ([https://pedp-website.sanity.studio/](https://pedp-website.sanity.studio/)). Same as `deploy:production`. |
+| `pnpm run deploy:production`  | Deploy the production Studio. See [Studio environments](../../docs/ops/studio-environments.md).                                         |
+| `pnpm run deploy:development` | Deploy the development Studio ([https://pedp-website-development.sanity.studio/](https://pedp-website-development.sanity.studio/)).     |
+| `pnpm lint`                   | ESLint                                                                                                                                  |
+| `pnpm lint:fix`               | ESLint with `--fix`                                                                                                                     |
+| `pnpm format`                 | Prettier write                                                                                                                          |
+| `pnpm format:check`           | Prettier check (CI-friendly)                                                                                                            |
 
 From the **repo root**, `pnpm dev` runs `web` and `studio` in parallel.
 
