@@ -25,29 +25,28 @@ Both Studios were deployed from this repo. The dataset is chosen with `SANITY_ST
 | [https://pedp-website.sanity.studio/](https://pedp-website.sanity.studio/) | `production` | `bieu7h0rd07uqm4yiaznzetj` |
 | [https://pedp-website-development.sanity.studio/](https://pedp-website-development.sanity.studio/) | `development` | `ucfkxmp016k4tzrz3fz2u6yo` |
 
-`apps/studio/sanity.cli.ts` pins the production app id. That id wins over `--url`, so `pnpm run deploy` always updates the production Studio. Do not commit the development app id in its place.
+`apps/studio/sanity.cli.ts` reads `SANITY_STUDIO_APP_ID`. The deploy scripts set that id and the dataset. `pnpm run deploy` is the production deploy.
 
 ## Feature branch with Studio changes
 
-Deploy the branch to the development Studio only. From `apps/studio`, comment out `appId` in `sanity.cli.ts` for this command, and do not commit that edit:
+A pull request that changes `apps/studio/**` deploys the development Studio. The workflow is `.github/workflows/studio-deploy.yml`. It needs a `SANITY_AUTH_TOKEN` secret that can deploy this project, and the `SANITY_STUDIO_PROJECT_ID` repository variable.
+
+To deploy that Studio from a machine, from `apps/studio`:
 
 ```bash
-SANITY_STUDIO_DATASET=development pnpm exec sanity deploy --url pedp-website-development
+pnpm run deploy:development
 ```
 
-Restore the production app id when the deploy finishes. Add trial content at the development Studio. The pull-request site reads the `development` dataset. The live site keeps reading `production`.
+Add trial content at the development Studio. The pull-request site reads the `development` dataset. The live site keeps reading `production`.
 
 ## After merge to `main`
 
 Vercel deploys the production website from `main`. That site reads `production`.
 
-Deploy the production Studio from current `main`. The production app id must be restored first:
+A push to `main` that changes `apps/studio/**` deploys the production Studio with the same workflow. From a machine:
 
 ```bash
-git checkout main
-git pull
-cd apps/studio
-SANITY_STUDIO_DATASET=production pnpm exec sanity deploy
+pnpm run deploy:production
 ```
 
 Documents created in the development dataset stay there. Publish the real content in the production Studio after this deploy. Importing the development dataset over production would replace live content with the copy.
