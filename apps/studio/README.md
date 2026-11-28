@@ -14,7 +14,7 @@ Copy [`apps/studio/.env.example`](.env.example) to **`.env`** in this directory.
 
 Types live under [`schemaTypes/`](schemaTypes/) and are registered in [`schemaTypes/index.ts`](schemaTypes/index.ts).
 
-After schema changes, run **`pnpm run deploy`** from this directory to update the [hosted Studio](https://pedp-website.sanity.studio/)
+Which dataset you are editing, and which Studio URL to deploy, is in [Studio environments](../../docs/ops/studio-environments.md). `pnpm run deploy` updates only the [production Studio](https://pedp-website.sanity.studio/).
 
 ## For editors
 
@@ -29,7 +29,7 @@ From **`apps/studio`**:
 | `pnpm dev`          | local Studio dev server ([http://localhost:3333](http://localhost:3333))                          |
 | `pnpm build`        | production Studio build                                                                           |
 | `pnpm start`        | serve built Studio                                                                                |
-| `pnpm run deploy`   | Deploy hosted Studio ([https://pedp-website.sanity.studio/](https://pedp-website.sanity.studio/)) |
+| `pnpm run deploy`   | Deploy the production Studio ([https://pedp-website.sanity.studio/](https://pedp-website.sanity.studio/)). See [Studio environments](../../docs/ops/studio-environments.md). |
 | `pnpm lint`         | ESLint                                                                                            |
 | `pnpm lint:fix`     | ESLint with `--fix`                                                                               |
 | `pnpm format`       | Prettier write                                                                                    |

@@ -128,6 +128,10 @@ The script loads `apps/studio/.env` and `apps/web/.env.local` if present. The
 write token must not be a `NEXT_PUBLIC_*` value. Do not commit tokens or paste
 them in public channels.
 
+The dataset in those files is the one that gets written. Check
+[Studio environments](./studio-environments.md) and point a real import at the
+intended dataset. A local setup for feature work uses `development`.
+
 The token needs create and patch on `catalogDataset` documents (including
 drafts).
 
