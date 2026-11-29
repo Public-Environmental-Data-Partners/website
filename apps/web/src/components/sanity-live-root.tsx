@@ -1,14 +1,16 @@
 import {SanityLive} from '@/sanity/live'
 
 /**
- * Sanity Live calls `router.refresh()` when Content Lake sends events or reconnects.
- * Under Turbopack that can devolve into rapid refreshes, Turbopack panics, and visible flicker.
- * Development skips the subscriber. Production revalidates cached pages when published content changes.
+ * Development skips the subscriber. Preview deployments listen in the open browser.
+ * The production deployment waits until the production sync-tag function has dropped
+ * the saved pages, so a publish is visible even when no browser was open.
  */
 export function SanityLiveRoot() {
   if (process.env.NODE_ENV === 'development') {
     return null
   }
 
-  return <SanityLive />
+  const waitForProductionFunction = process.env.VERCEL_ENV === 'production'
+
+  return <SanityLive waitFor={waitForProductionFunction ? 'function' : undefined} />
 }
