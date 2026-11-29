@@ -6,7 +6,9 @@
   "license": "UNLICENSED",
   "scripts": {
     "build": "sanity build",
-    "deploy": "sanity deploy",
+    "deploy": "pnpm run deploy:production",
+    "deploy:production": "SANITY_STUDIO_DATASET=production SANITY_STUDIO_APP_ID=bieu7h0rd07uqm4yiaznzetj sanity deploy --yes",
+    "deploy:development": "SANITY_STUDIO_DATASET=development SANITY_STUDIO_APP_ID=ucfkxmp016k4tzrz3fz2u6yo sanity deploy --yes",
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
     "start": "sanity start",
