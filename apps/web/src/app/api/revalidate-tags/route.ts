@@ -1,8 +1,8 @@
 import {timingSafeEqual} from 'node:crypto'
 
-import {parseTags} from 'next-sanity/live'
 import {revalidateTag} from 'next/cache'
 import {type NextRequest} from 'next/server'
+import {parseTags} from 'next-sanity/live'
 
 export const runtime = 'nodejs'
 
