@@ -137,10 +137,18 @@ export function hrefForNewsPostSlug(slug: string | null | undefined): string | n
   return `${NEWS_HUB_PATH}/${value.replace(/^\/+/, '')}`
 }
 
-/** Schema-level validation shared by the `contentLink` object type. */
-export function validateContentLinkValue(fields: unknown): true | string {
+export const REQUIRED_CONTENT_LINK_MESSAGE = 'Choose where this link should go'
+
+/**
+ * Schema-level validation shared by the `contentLink` object type.
+ * Pass `required: true` where an empty link is meaningless (e.g. Portable Text annotations).
+ */
+export function validateContentLinkValue(
+  fields: unknown,
+  {required = false}: {required?: boolean} = {},
+): true | string {
   if (!fields || typeof fields !== 'object') {
-    return true
+    return required ? REQUIRED_CONTENT_LINK_MESSAGE : true
   }
 
   const value = fields as ContentLinkValue
@@ -157,10 +165,15 @@ export function validateContentLinkValue(fields: unknown): true | string {
     typeof value.internalPath === 'string' ? normalizeInternalPath(value.internalPath) : ''
   const external = typeof value.externalUrl === 'string' ? value.externalUrl.trim() : ''
   const email = typeof value.emailAddress === 'string' ? value.emailAddress.trim() : ''
+  const legacyHref = 'href' in value && typeof value.href === 'string' ? value.href.trim() : ''
 
   // Optional CTA: fully empty object is valid (button hidden on the site).
   if (!linkType && !ref && !path && !external && !email) {
-    return true
+    // Legacy Portable Text links store a plain `href`; the site still renders them.
+    if (legacyHref) {
+      return true
+    }
+    return required ? REQUIRED_CONTENT_LINK_MESSAGE : true
   }
 
   if (!linkType) {
