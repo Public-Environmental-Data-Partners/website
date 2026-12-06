@@ -113,7 +113,9 @@ Homepage carousel cards are story-only. Tool cards live on Tools Development
 - `postType` is a hub card label for article, blog, and news. For `story`, it
   also unlocks detail-page display toggles for title, date, and hero image.
 - Hub cards show image, type label, title, excerpt, and “Read More”. They do
-  not show date, eyebrow, tags, or author.
+  not show date, eyebrow, tags, or author. The image links to the same
+  destination as the CTA (hidden from keyboard / screen readers to avoid a
+  duplicate link).
 - Article pages have no visible byline; `author` is used for structured data /
   metadata only when present.
 - Homepage `storyCard` content stays manually curated. An internal
