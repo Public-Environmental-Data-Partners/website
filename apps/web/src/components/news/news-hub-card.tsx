@@ -42,15 +42,25 @@ export function NewsHubCard({
   return (
     <article data-slot="news-hub-card" className={cn(className)} aria-labelledby={headingId}>
       <div data-slot="news-hub-card-image">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          width={imageDimension(image.width, 900)}
-          height={imageDimension(image.height, 776)}
-          className="h-full w-full object-cover"
-          sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 88px) / 2), 450px"
-          priority={priority}
-        />
+        {/* Mouse/touch shortcut to the CTA; the button stays the accessible link. */}
+        <ContentLink
+          href={href}
+          external={external}
+          showExternalIcon={false}
+          tabIndex={-1}
+          aria-hidden
+          className="block h-full w-full"
+        >
+          <Image
+            src={image.src}
+            alt={image.alt}
+            width={imageDimension(image.width, 900)}
+            height={imageDimension(image.height, 776)}
+            className="h-full w-full object-cover"
+            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 88px) / 2), 450px"
+            priority={priority}
+          />
+        </ContentLink>
       </div>
 
       <div data-slot="news-hub-card-body">
