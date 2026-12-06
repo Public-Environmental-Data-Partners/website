@@ -134,13 +134,17 @@ for example:
 
 Do not assume automated tests cover visual fidelity.
 
-### 6. Stage files and ask about commit
+### 6. Hand off for review, then commit and PR
+
+Follow "Where changes go" in the root `AGENTS.md`. UI and schema work goes on
+a new branch from `main` (or a worktree if the main checkout is busy), never
+directly on `main`.
 
 When the work looks complete:
 
-1. Stage only the files that belong to this change
-2. Show a short summary of what is staged
-3. Ask whether the human is ready to commit
-4. If yes, provide or create a commit message per repo conventions; do not
-   commit unless they confirm
-5. Do not push unless they ask
+1. Report the branch or worktree and summarize the files that belong to this
+   change
+2. Wait for the human to review and approve; do not commit before that
+3. Commit only those files, with a scoped Conventional Commit message
+4. Ask before pushing; push and open a PR against `main` only after the human
+   says yes

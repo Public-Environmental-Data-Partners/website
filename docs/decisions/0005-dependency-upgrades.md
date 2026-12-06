@@ -40,7 +40,7 @@ together; include `next-sanity` only if that bump requires it).
 
 A review does not require upgrading when the release has no project benefit or
 increases launch risk. Walk through with
-`.cursor/skills/quarterly-platform-updates/SKILL.md`. Do not put this lane on
+`.agents/skills/quarterly-platform-updates/SKILL.md`. Do not put this lane on
 Dependabot version updates.
 
 ### 3. Routine version updates (Dependabot)
