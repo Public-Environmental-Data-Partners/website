@@ -1,19 +1,16 @@
-import {draftMode} from 'next/headers'
-
 import {SanityLive} from '@/sanity/live'
 
 /**
- * Sanity Live calls `router.refresh()` when Content Lake sends events or reconnects.
- * Under Turbopack that can devolve into rapid refreshes, Turbopack panics, and visible flicker.
- * In development we only mount the subscriber when draft preview is on; refresh manually or
- * enable preview otherwise. Production keeps live updates for published content.
+ * Development skips the subscriber. Preview deployments listen in the open browser.
+ * The production deployment waits until the production sync-tag function has dropped
+ * the saved pages, so a publish is visible even when no browser was open.
  */
-export async function SanityLiveRoot() {
-  const {isEnabled: isDraftMode} = await draftMode()
-
-  if (process.env.NODE_ENV === 'development' && !isDraftMode) {
+export function SanityLiveRoot() {
+  if (process.env.NODE_ENV === 'development') {
     return null
   }
 
-  return <SanityLive />
+  const waitForProductionFunction = process.env.VERCEL_ENV === 'production'
+
+  return <SanityLive waitFor={waitForProductionFunction ? 'function' : undefined} />
 }

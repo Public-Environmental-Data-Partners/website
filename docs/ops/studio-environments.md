@@ -39,6 +39,16 @@ pnpm run deploy:development
 
 Add trial content at the development Studio. The pull-request site reads the `development` dataset. The live site keeps reading `production`.
 
+## Checking a pull-request preview
+
+On the pull request, the `vercel` bot leaves a comment with a table for `pedp-website`. The **Actions** column of that table has a **Preview** link. That link is the pull-request site.
+
+Open that **Preview** link and leave the tab open. Publish a small visible change in the development Studio, then refresh the tab. The new text should be there.
+
+A tab that was closed during the publish keeps the old page. A publish in the production Studio does not update this site.
+
+If the open tab stays on the old page, check the browser network tab for the `api.sanity.io` live-events request. A 403 means that preview origin is missing from the Sanity CORS origins for project `ki9gty8o`.
+
 ## After merge to `main`
 
 Vercel deploys the production website from `main`. That site reads `production`.
