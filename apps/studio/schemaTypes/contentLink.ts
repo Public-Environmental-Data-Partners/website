@@ -1,4 +1,4 @@
-import {defineField, defineType} from 'sanity'
+import {defineField, defineType, type Rule} from 'sanity'
 
 import {ContentLinkInput} from '../components/content-link-input'
 import {validateContentLinkValue} from '../lib/content-link'
@@ -13,7 +13,7 @@ export const contentLink = defineType({
   title: 'Link',
   type: 'object',
   components: {input: ContentLinkInput},
-  validation: (Rule) => Rule.custom(validateContentLinkValue),
+  validation: (Rule) => Rule.custom((value) => validateContentLinkValue(value)),
   fields: [
     defineField({
       name: 'linkType',
@@ -111,9 +111,13 @@ export const contentLink = defineType({
  * Portable Text annotation that reuses the `contentLink` object type.
  * Mark def `_type` stays `link` so existing PT mark renderers keep working.
  * Requires Sanity ≥ Jan 2026 custom-object annotation support.
+ * Unlike optional CTAs, an annotation must have a destination; otherwise the text
+ * looks linked in Studio but renders as plain text on the site.
  */
 export const contentLinkAnnotation = {
   name: 'link',
   title: 'Link',
   type: 'contentLink',
+  validation: (Rule: Rule) =>
+    Rule.custom((value) => validateContentLinkValue(value, {required: true})),
 } as const
