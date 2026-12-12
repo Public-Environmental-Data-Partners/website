@@ -10,3 +10,9 @@ package-lock.json
 /apps/web/test-results/
 /apps/web/blob-report/
 /apps/web/playwright/.cache/
+
+# Local Sanity Blueprint config. Points at the deployed Stack.
+.sanity/
+
+# Output from `sanity functions test`.
+functions/**/.build/
